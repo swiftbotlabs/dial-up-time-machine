@@ -4,8 +4,8 @@ An internet nostalgia machine that shows **the real web, not a recreation**. Tur
 
 Built for [poidh bounty #1585: build an internet nostalgia machine](https://poidh.xyz/base/bounty/1585).
 
-- Live: LIVE_URL
-- Source: REPO_URL
+- Live: https://apps.swiftbotlab.workers.dev/dialup/
+- Source: https://github.com/swiftbotlabs/dial-up-time-machine
 
 ## What it does
 
