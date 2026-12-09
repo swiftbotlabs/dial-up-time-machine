@@ -1,0 +1,9 @@
+dialup.oga / dialup.mp3
+
+Source: Wikimedia Commons, "File:Dial up connection (short).oga"
+https://commons.wikimedia.org/wiki/File:Dial_up_connection_(short).oga
+Original source: PDSounds, http://www.pdsounds.org/sounds/dial_up_connection
+Licence: CC0 1.0 Universal (Creative Commons Zero, Public Domain Dedication)
+https://creativecommons.org/publicdomain/zero/1.0/
+
+dialup.mp3 is an unmodified transcode (96 kbps MP3) of the .oga file for browsers without Ogg Vorbis support.

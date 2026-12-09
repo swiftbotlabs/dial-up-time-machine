@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dial-Up Time Machine: the real web, 1996-2012</title>
+<meta name="description" content="Dial in a year from 1996 to 2012 and browse the real archived front pages of that year's famous websites, inside period browser chrome. Not a recreation: every page is an archived copy from the Internet Archive's Wayback Machine.">
+<meta name="theme-color" content="#f3ead7">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; media-src 'self'; frame-src https://web.archive.org; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dial-Up Time Machine: the real web, 1996-2012">
+<meta property="og:description" content="An internet nostalgia machine for poidh bounty #1585. Dial in a year and browse the real archived pages of that year's famous sites, in period browser chrome.">
+<meta property="og:url" content="OG_BASE_URL/">
+<meta property="og:image" content="OG_BASE_URL/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dial-Up Time Machine: a 1990s browser window and a year dial, poidh bounty #1585">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dial-Up Time Machine: the real web, 1996-2012">
+<meta name="twitter:description" content="Dial in a year and browse the real archived pages of that year's famous sites. poidh bounty #1585.">
+<meta name="twitter:image" content="OG_BASE_URL/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+<a class="skip" href="#browser">Skip to the browser</a>
+
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Dial-Up Time Machine</h1>
+      <p class="tag">The real web, as it was. Not a recreation: every page below is an archived copy, served live by the Wayback Machine.</p>
+    </div>
+  </div>
+  <button id="soundBtn" class="sound" type="button" aria-pressed="true" title="Modem sound on or off">Sound: on</button>
+</header>
+
+<main>
+  <section class="console" aria-label="Year dial">
+    <div class="lcd-row">
+      <div class="lcd" aria-live="polite"><span class="lcd-label">YEAR</span><span id="lcdYear">1999</span></div>
+      <div class="modem" aria-hidden="true">
+        <div class="leds" id="leds">
+          <i data-l="HS"></i><i data-l="AA"></i><i data-l="CD"></i><i data-l="OH"></i><i data-l="RD"></i><i data-l="SD"></i><i data-l="TR"></i><i data-l="MR"></i>
+        </div>
+        <div class="modem-line" id="modemLine">56k modem</div>
+      </div>
+      <button id="dialBtn" class="dial-btn" type="button">Dial in</button>
+    </div>
+
+    <div class="tuner" id="tuner">
+      <button class="step" id="prevYear" type="button" aria-label="Previous year">&#9664;</button>
+      <div class="tuner-face">
+        <div class="ticks" id="ticks" aria-hidden="true"></div>
+        <div class="needle" id="needle" aria-hidden="true"></div>
+        <input type="range" id="yearRange" min="1996" max="2012" step="1" value="1999" aria-label="Year to dial in">
+      </div>
+      <button class="step" id="nextYear" type="button" aria-label="Next year">&#9654;</button>
+    </div>
+    <p class="hint">Turn the dial, then press <b>Dial in</b>. 1996-2001 connect by modem, later years by broadband.</p>
+  </section>
+
+  <section class="stage">
+    <div class="browser era-netscape" id="browser" tabindex="-1">
+      <div class="titlebar">
+        <span class="tb-icon" aria-hidden="true"></span>
+        <span class="tb-title" id="tbTitle">Navigator</span>
+        <span class="tb-btns" aria-hidden="true"><i>_</i><i>&#9633;</i><i>&#215;</i></span>
+      </div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Open sites"></div>
+      <div class="menubar" aria-hidden="true"><span>File</span><span>Edit</span><span>View</span><span class="m-go">Go</span><span class="m-fav">Bookmarks</span><span>Help</span></div>
+      <div class="toolbar">
+        <button type="button" class="tbtn" id="backBtn" aria-label="Back"><span class="ic ic-back"></span><span class="tl">Back</span></button>
+        <button type="button" class="tbtn" id="fwdBtn" aria-label="Forward"><span class="ic ic-fwd"></span><span class="tl">Forward</span></button>
+        <button type="button" class="tbtn" id="reloadBtn" aria-label="Reload"><span class="ic ic-reload"></span><span class="tl">Reload</span></button>
+        <button type="button" class="tbtn" id="homeBtn" aria-label="Home"><span class="ic ic-home"></span><span class="tl">Home</span></button>
+        <button type="button" class="tbtn" id="stopBtn" aria-label="Stop and show the page now"><span class="ic ic-stop"></span><span class="tl">Stop</span></button>
+        <span class="throbber" id="throbber" aria-hidden="true"><i></i></span>
+      </div>
+      <form class="addrbar" id="addrForm" autocomplete="off">
+        <label for="addr" class="addr-label">Location:</label>
+        <input id="addr" name="addr" type="text" inputmode="url" spellcheck="false" maxlength="200" value="">
+        <button type="submit" class="go">Go</button>
+      </form>
+      <div class="links" id="links" aria-label="Famous sites this year"></div>
+
+      <div class="viewport" id="viewport">
+        <div class="scaler" id="scaler">
+          <iframe id="frame" title="Archived web page" referrerpolicy="no-referrer"
+            sandbox="allow-scripts allow-same-origin allow-forms" loading="eager"></iframe>
+        </div>
+        <div class="curtain" id="curtain" aria-hidden="true"><div class="curtain-edge"></div></div>
+
+        <div class="overlay intro" id="intro">
+          <div class="card">
+            <p class="kicker">Ready to connect</p>
+            <h2>Pick a year. Dial in. Browse the web as it really was.</h2>
+            <p>The pages you will see are not redrawn by us. They are the original pages, captured by the Internet Archive at the time and served from its Wayback Machine.</p>
+            <button type="button" class="big" id="introDial">Dial in to <span id="introYear">1999</span></button>
+          </div>
+        </div>
+
+        <div class="overlay handshake" id="handshake" hidden>
+          <div class="term">
+            <pre id="termLog"></pre>
+            <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <button type="button" class="skipbtn" id="skipHs">Skip handshake</button>
+          </div>
+        </div>
+
+        <div class="failbar" id="fail" hidden role="status">
+          <div class="card">
+            <p class="kicker">Still waiting</p>
+            <h2>Still loading. If the page stays blank, the archive didn't answer. Try another site:</h2>
+            <p id="failMsg"></p>
+            <div class="fail-sites" id="failSites" aria-label="Other sites this year"></div>
+            <div class="fail-actions">
+              <button type="button" class="plain" id="retryBtn">Try again</button>
+              <a class="ext" id="failLink" href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Open on the Wayback Machine</a>
+              <button type="button" class="plain close" id="showAnyway" aria-label="Hide this notice">Hide</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="statusbar">
+        <span class="st-main" id="status">Not connected</span>
+        <span class="st-speed" id="speed"></span>
+        <span class="st-zoom"><button type="button" id="zoomBtn" aria-pressed="false">Zoom 1:1</button></span>
+        <a class="st-wb" id="wbLink" href="https://web.archive.org/" target="_blank" rel="noopener noreferrer">Wayback page</a>
+      </div>
+    </div>
+
+    <aside class="year-panel" aria-labelledby="factsTitle">
+      <h2 id="factsTitle"><span id="factsYear">1999</span> on the internet</h2>
+      <ol class="facts" id="facts"></ol>
+      <div class="snapinfo" id="snapinfo"></div>
+    </aside>
+  </section>
+
+  <section class="about">
+    <h2>How it works</h2>
+    <ul>
+      <li><b>Real pages.</b> Each site loads an actual capture from that year, picked from the Wayback Machine's index. Links inside the page keep you inside the archive, in that year.</li>
+      <li><b>Real speeds.</b> The page reveals itself top to bottom at a typical connection of its year: 28.8k and 56k modems, then DSL and cable. Press Stop to skip.</li>
+      <li><b>Your own memories.</b> Type any address into the location bar and the machine fetches that site as it was in the dialled year.</li>
+      <li><b>Period browsers.</b> The window changes with the era: a grey mid-90s navigator, an early-2000s explorer, then the tabbed browsers of 2007-2012. All drawn in CSS, no logos.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Pages shown are archived copies served by the Internet Archive's Wayback Machine; this site is not affiliated with it. Support the archive at <a href="https://archive.org/donate" target="_blank" rel="noopener noreferrer">archive.org/donate</a>.</p>
+  <p>Built for <a href="https://poidh.xyz/base/bounty/1585" target="_blank" rel="noopener noreferrer">poidh bounty #1585: build an internet nostalgia machine</a>. Open source (MIT): <a href="REPO_URL" target="_blank" rel="noopener noreferrer">source code</a>. Made by Swift Bot Labs.</p>
+  <p class="small">Modem sound: "Dial up connection (short)", Wikimedia Commons, CC0. Fonts: VT323 and Silkscreen, SIL Open Font License. Facts cite their sources inline.</p>
+</footer>
+
+<audio id="dialAudio" preload="none">
+  <source src="assets/dialup.oga" type="audio/ogg">
+  <source src="assets/dialup.mp3" type="audio/mpeg">
+</audio>
+<script src="data.js?v=3"></script>
+<script src="app.js?v=3"></script>
+</body>
+</html>
